@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Guess What’s Missing
 
-## Getting Started
+A fast stall-ready logo game for GitHub Community GITAM Hyderabad. Players identify real brand marks with three substantial, individually authored regions removed, earn speed and streak bonuses, unlock badges, and submit ranked runs to a campus leaderboard.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env
+# Paste a PostgreSQL connection string into .env
+npx drizzle-kit push
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Connect Neon
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a Neon project and open **Connect**.
+2. Copy the **pooled** connection string.
+3. Set it as `DATABASE_URL` in `.env` and in your deployment host’s environment variables. Do not use a `NEXT_PUBLIC_` prefix.
+4. Run `npx drizzle-kit push` once to create `game_runs` and `game_answers`.
+5. Deploy normally. No Supabase keys, browser database client, storage bucket, or image host is needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The database module automatically enables SSL for `neon.tech` hosts. A plain local PostgreSQL URL remains supported for development. All score reads and writes happen in server route handlers; database credentials never enter the browser bundle.
 
-## Learn More
+## Game rules
 
-To learn more about Next.js, take a look at the following resources:
+- **Stall Run:** 8 logos, 20 seconds each, 3 lives, 2 hints; ranked.
+- **Practice:** 8 logos, no timer, unlimited lives and hints; unranked.
+- **Blitz:** 10 logos, 10 seconds each, 1 life, 1 hint; ranked.
+- Correct answers earn 100 base points, up to 100 speed points, and 25 points per existing streak step (capped at 125). A 50/50 hint subtracts 50 points from that answer.
+- Keys **1–4** answer, **H** uses a hint, and **Enter/Space** advances after a reveal.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The server validates each submitted answer and recalculates points before storing the run. If the online board is unavailable, the game remains playable and recent results stay in local browser storage.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Performance
 
-## Deploy on Vercel
+All 26 puzzle marks are vector paths bundled with the app and rendered as inline SVG with individual masks. There are zero puzzle-image network requests, no remote image optimization latency, and no cumulative layout shift from logo loading. Score APIs are server-only and the home page does not block rendering on a database query.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Brand marks belong to their respective owners. Vector data comes from Simple Icons; the cut-out masks and game content are authored for this educational campus project.
