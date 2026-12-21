@@ -34,6 +34,6 @@ The server validates each submitted answer and recalculates points before storin
 
 ## Performance
 
-All 26 puzzle marks are vector paths bundled with the app and rendered as inline SVG with individual masks. There are zero puzzle-image network requests, no remote image optimization latency, and no cumulative layout shift from logo loading. Score APIs are server-only and the home page does not block rendering on a database query.
+All 26 puzzle marks are vector paths bundled with the app and rendered as inline SVG. A deterministic distortion engine combines three authored masks with ten sine-displaced, rotated, scaled and sheared slices, one-octave fractal-noise displacement, grayscale ghost offsets, eight decoy strokes and dense dither erosion. The complete interface and every logo surface are monochrome. Effects are static and answer reveals bypass them. There are zero puzzle-image network requests, no canvas/FFT processing, no remote image optimization latency, and no cumulative layout shift from logo loading. Score APIs are server-only and the home page does not block rendering on a database query.
 
 Brand marks belong to their respective owners. Vector data comes from Simple Icons; the cut-out masks and game content are authored for this educational campus project.

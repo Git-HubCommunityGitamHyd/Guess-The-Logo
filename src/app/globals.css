@@ -2,16 +2,17 @@
 
 @theme inline {
   --color-ink: #171717;
-  --color-paper: #f7f4ed;
-  --color-lime: #d9ff43;
-  --color-coral: #ff5a36;
+  --color-paper: #f2f2f2;
+  --color-lime: #dedede;
+  --color-coral: #555555;
+  --color-smoke: #c4c4c4;
   --font-sans: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 :root {
   color-scheme: light;
-  background: #f7f4ed;
+  background: #f2f2f2;
   color: #171717;
   font-synthesis: none;
 }
@@ -22,14 +23,14 @@
 
 html {
   scroll-behavior: smooth;
-  background: #f7f4ed;
+  background: #f2f2f2;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background: #f7f4ed;
+  background: #f2f2f2;
   color: #171717;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -54,12 +55,12 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #ff5a36;
+  outline: 3px solid #555555;
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #d9ff43;
+  background: #c4c4c4;
   color: #171717;
 }
 
@@ -75,11 +76,11 @@ input:focus-visible {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ebe6dc;
+  background: #e5e5e5;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid #ebe6dc;
+  border: 2px solid #e5e5e5;
   border-radius: 999px;
   background: #171717;
 }

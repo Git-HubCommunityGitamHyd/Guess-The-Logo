@@ -118,7 +118,7 @@ export function GameApp() {
                 <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation"><a className="text-xs font-black uppercase tracking-wide hover:text-coral" href="#how-it-works">How to play</a><a className="text-xs font-black uppercase tracking-wide hover:text-coral" href="#collection">Logo vault</a><a className="text-xs font-black uppercase tracking-wide hover:text-coral" href="#leaderboard">Leaderboard</a></nav>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setSound((current) => !current)} className="grid h-10 w-10 place-items-center rounded-full border border-ink/25 hover:border-ink hover:bg-white" aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</button>
-                  <button onClick={() => openSetup()} className="flex items-center gap-2 rounded-full border-2 border-ink bg-ink px-4 py-2.5 text-xs font-black uppercase tracking-wide text-paper transition hover:bg-coral hover:text-ink sm:px-5"><Play size={13} fill="currentColor" /> Play</button>
+                  <button onClick={() => openSetup()} className="flex items-center gap-2 rounded-full border-2 border-ink bg-ink px-4 py-2.5 text-xs font-black uppercase tracking-wide text-paper transition hover:bg-smoke hover:text-ink sm:px-5"><Play size={13} fill="currentColor" /> Play</button>
                 </div>
               </div>
             </header>
@@ -133,7 +133,7 @@ export function GameApp() {
                 </motion.div>
                 <div className="mt-14 grid gap-4 md:grid-cols-3">
                   {[
-                    { number: "01", icon: MousePointer2, title: "Read the shape", copy: "A familiar vector logo appears with a band, hole or corner removed. Its category and difficulty give you a gentle starting clue." },
+                    { number: "01", icon: MousePointer2, title: "Read the shape", copy: "A familiar vector logo loses three regions, then ten slices shift, rotate, shear and ghost in grayscale. Its category and difficulty give you a starting clue." },
                     { number: "02", icon: Timer, title: "Trust your first instinct", copy: "Choose from four brand names before the timer runs out. Stuck? Use a 50/50 hint to remove two wrong answers." },
                     { number: "03", icon: Zap, title: "Build a streak", copy: "Fast answers earn up to 100 speed points. Consecutive correct answers add up to 125 bonus points per logo." },
                   ].map((step, index) => (
@@ -150,7 +150,7 @@ export function GameApp() {
                 <motion.div initial={{ opacity: 0, x: -45 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="font-mono text-[11px] font-black uppercase tracking-[0.18em] text-coral">Pick your pace</p><h2 className="mt-3 text-[clamp(2.7rem,5vw,5.5rem)] font-black uppercase leading-none tracking-[-0.06em]">Three ways in.</h2></div><p className="max-w-sm text-sm leading-relaxed text-ink/60">Practice first if you like. Only Stall Run and Blitz scores join the online campus board.</p></motion.div>
                 <div className="mt-10 grid gap-4 lg:grid-cols-3">
                   {Object.values(GAME_MODES).map((mode, index) => (
-                    <motion.button key={mode.id} onClick={() => openSetup(mode.id)} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className={`group rounded-[2rem] border-2 border-ink p-6 text-left transition hover:-translate-y-2 hover:shadow-[7px_7px_0_#171717] sm:p-7 ${mode.id === "stall" ? "bg-coral" : mode.id === "chill" ? "bg-paper" : "bg-ink text-paper"}`}>
+                    <motion.button key={mode.id} onClick={() => openSetup(mode.id)} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.1 }} className={`group rounded-[2rem] border-2 border-ink p-6 text-left transition hover:-translate-y-2 hover:shadow-[7px_7px_0_#171717] sm:p-7 ${mode.id === "stall" ? "bg-smoke" : mode.id === "chill" ? "bg-paper" : "bg-ink text-paper"}`}>
                       <div className="flex items-start justify-between"><span className={`rounded-full border px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-widest ${mode.id === "blitz" ? "border-white/30" : "border-ink/30"}`}>{mode.id === "stall" ? "Start here" : mode.id === "chill" ? "Unranked" : "Ranked"}</span><Gamepad2 size={27} /></div><h3 className="mt-12 text-3xl font-black uppercase tracking-[-0.045em]">{mode.name}</h3><p className={`mt-3 min-h-10 text-sm leading-relaxed ${mode.id === "blitz" ? "text-paper/60" : "text-ink/65"}`}>{mode.strapline}</p><p className={`mt-5 border-t pt-4 font-mono text-[9px] font-bold uppercase leading-relaxed tracking-wider ${mode.id === "blitz" ? "border-white/20 text-paper/50" : "border-ink/15 text-ink/50"}`}>{mode.description}</p><span className="mt-6 flex items-center gap-2 text-xs font-black uppercase tracking-wide">Choose {mode.name}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></span>
                     </motion.button>
                   ))}
@@ -160,7 +160,7 @@ export function GameApp() {
 
             <Collection />
 
-            <section id="leaderboard" className="scroll-mt-16 border-b-2 border-ink bg-[#ebe6dc] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+            <section id="leaderboard" className="scroll-mt-16 border-b-2 border-ink bg-[#e5e5e5] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
               <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                 <motion.div initial={{ opacity: 0, x: -45 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }}>
                   <p className="font-mono text-[11px] font-black uppercase tracking-[0.18em] text-coral">Your name. Your bragging rights.</p><h2 className="mt-4 text-[clamp(3rem,6vw,6rem)] font-black uppercase leading-[0.85] tracking-[-0.065em]">Own the<br />stall board.</h2><p className="mt-6 max-w-md text-sm leading-relaxed text-ink/65">The board keeps each player’s highest ranked run, so replaying can only help your position. Tied scores go to the player who got there first.</p>
