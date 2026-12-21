@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Eye, EyeOff, RotateCcw, Search } from "lucide-react";
 import { CATEGORIES, LOGOS, type LogoCategory } from "@/data/logos";
-import { LogoMark } from "./logo-mark";
+import { LogoMark, MONO_LOGO_STYLE } from "./logo-mark";
 
 export function Collection() {
   const [category, setCategory] = useState<"All" | LogoCategory>("All");
@@ -32,7 +32,7 @@ export function Collection() {
             <h2 className="mt-4 max-w-4xl text-[clamp(2.7rem,6vw,6.5rem)] font-black uppercase leading-[0.86] tracking-[-0.065em]">Missing, not<br /><span className="text-lime">unrecognisable.</span></h2>
           </div>
           <div className="max-w-lg lg:justify-self-end">
-            <p className="text-base leading-relaxed text-paper/65">Every puzzle is a real vector brand mark with three substantial regions removed. No stock photos, no remote image host and no waiting. Tap any card to restore it and learn the story.</p>
+            <p className="text-base leading-relaxed text-paper/65">Every real vector mark loses three regions, then gets sliced, warped, grayscale-ghosted and dithered. No canvas processing, remote image host or waiting. Tap any card to restore it and learn the story.</p>
             <div className="mt-5 flex items-center gap-3">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15"><motion.div className="h-full bg-lime" animate={{ width: `${(revealed.size / LOGOS.length) * 100}%` }} /></div>
               <span className="font-mono text-xs font-bold text-lime">{revealed.size}/{LOGOS.length} restored</span>
@@ -70,10 +70,10 @@ export function Collection() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ delay: Math.min(index * 0.025, 0.25) }}
                   onClick={() => toggle(entry.id)}
-                  className="group overflow-hidden rounded-[1.5rem] border border-white/15 bg-white/[0.055] text-left transition-colors hover:border-lime/70"
+                  className="group overflow-hidden rounded-[1.5rem] border border-white/15 bg-white/[0.055] text-left transition-colors [content-visibility:auto] [contain-intrinsic-size:260px] hover:border-lime/70"
                   aria-label={`${isRevealed ? "Hide" : "Reveal"} ${entry.name}`}
                 >
-                  <div className="relative grid aspect-square place-items-center overflow-hidden" style={{ backgroundColor: entry.color, color: entry.ink === "dark" ? "#171717" : "#fff" }}>
+                  <div className="relative grid aspect-square place-items-center overflow-hidden" style={MONO_LOGO_STYLE}>
                     <span className="absolute left-3 top-3 font-mono text-[9px] font-bold uppercase tracking-widest opacity-60">{String(LOGOS.indexOf(entry) + 1).padStart(2, "0")}</span>
                     <span className="absolute right-3 top-3 opacity-60">{isRevealed ? <EyeOff size={14} /> : <Eye size={14} />}</span>
                     <motion.div animate={{ rotate: isRevealed ? 0 : -4, scale: isRevealed ? 1.08 : 1 }} className="grid h-full w-full place-items-center">

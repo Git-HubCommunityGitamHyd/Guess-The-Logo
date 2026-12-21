@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Clock3, Heart, Lightbulb, Volume2, VolumeX, X, Zap } from "lucide-react";
 import { buildDeck, getLogo, pointsForAnswer, type AnswerRecord, type GameMode, type GameResult } from "@/lib/game";
-import { LogoMark } from "./logo-mark";
+import { LogoMark, MONO_LOGO_STYLE } from "./logo-mark";
 
 interface GameScreenProps {
   playerName: string;
@@ -168,7 +168,7 @@ export function GameScreen({ playerName, mode, sound, onToggleSound, onExit, onC
       <div className="mx-auto flex min-h-[calc(100svh-1.5rem)] max-w-[1180px] flex-col sm:min-h-[calc(100svh-2.5rem)]">
         <header className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
           <div className="flex items-center gap-3">
-            <button onClick={() => quitArmed ? onExit() : setQuitArmed(true)} className={`flex items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-black uppercase tracking-wider transition ${quitArmed ? "border-coral bg-coral text-ink" : "border-white/20 text-paper/60 hover:border-white/60 hover:text-white"}`}>
+            <button onClick={() => quitArmed ? onExit() : setQuitArmed(true)} className={`flex items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-black uppercase tracking-wider transition ${quitArmed ? "border-ink bg-smoke text-ink" : "border-white/20 text-paper/60 hover:border-white/60 hover:text-white"}`}>
               {quitArmed ? <X size={14} /> : <ArrowLeft size={14} />}{quitArmed ? "Confirm quit" : "Quit"}
             </button>
             <span className="hidden font-mono text-[10px] uppercase tracking-widest text-paper/45 sm:inline">{playerName} · {mode.name}</span>
@@ -176,7 +176,7 @@ export function GameScreen({ playerName, mode, sound, onToggleSound, onExit, onC
           <div className="flex items-center gap-2 sm:gap-5">
             <div className="text-right"><span className="block font-mono text-xl font-black leading-none text-lime tabular-nums">{score.toLocaleString()}</span><span className="text-[8px] font-bold uppercase tracking-widest text-paper/40">score</span></div>
             <div className="flex items-center gap-1" aria-label={Number.isFinite(lives) ? `${lives} lives remaining` : "Unlimited lives"}>
-              {Number.isFinite(lives) ? Array.from({ length: mode.lives }).map((_, heart) => <Heart key={heart} size={18} className={heart < lives ? "fill-coral text-coral" : "text-white/20"} />) : <span className="font-mono text-lg text-coral">∞</span>}
+              {Number.isFinite(lives) ? Array.from({ length: mode.lives }).map((_, heart) => <Heart key={heart} size={18} className={heart < lives ? "fill-smoke text-smoke" : "text-white/20"} />) : <span className="font-mono text-lg text-smoke">∞</span>}
             </div>
             <button onClick={onToggleSound} className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-paper/60 hover:text-white" aria-label={sound ? "Mute sound" : "Enable sound"}>{sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</button>
           </div>
@@ -194,7 +194,7 @@ export function GameScreen({ playerName, mode, sound, onToggleSound, onExit, onC
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest">{entry.category} · {entry.difficulty}</span>
               {mode.seconds > 0 ? <span className={`flex items-center gap-1.5 font-mono text-sm font-black tabular-nums ${timeLeft < 5 && phase === "answering" ? "text-coral" : ""}`}><Clock3 size={15} />{phase === "feedback" ? "Stopped" : `${Math.ceil(timeLeft)}s`}</span> : <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink/50">Take your time</span>}
             </div>
-            {mode.seconds > 0 && <div className="h-1.5 bg-ink/10"><div className={`h-full origin-left ${timeLeft < 5 ? "bg-coral" : "bg-lime"}`} style={{ width: `${phase === "feedback" ? 0 : (timeLeft / mode.seconds) * 100}%` }} /></div>}
+            {mode.seconds > 0 && <div className="h-1.5 bg-ink/10"><div className={`h-full origin-left ${timeLeft < 5 ? "bg-coral" : "bg-smoke"}`} style={{ width: `${phase === "feedback" ? 0 : (timeLeft / mode.seconds) * 100}%` }} /></div>}
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`${entry.id}-${phase}`}
@@ -203,11 +203,11 @@ export function GameScreen({ playerName, mode, sound, onToggleSound, onExit, onC
                 exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
                 transition={{ type: "spring", stiffness: 180, damping: 20 }}
                 className="relative grid h-[calc(100%-3.5rem)] min-h-[215px] place-items-center p-8 sm:min-h-[280px]"
-                style={{ backgroundColor: phase === "feedback" ? entry.color : "#f7f4ed", color: phase === "feedback" ? (entry.ink === "dark" ? "#171717" : "#fff") : entry.color }}
+                style={MONO_LOGO_STYLE}
               >
-                <span className="absolute left-5 top-5 font-mono text-[9px] font-bold uppercase tracking-widest opacity-45">{phase === "feedback" ? "Completed mark" : `${entry.cuts.length} pieces removed`}</span>
+                <span className="absolute left-5 top-5 font-mono text-[9px] font-bold uppercase tracking-widest opacity-45">{phase === "feedback" ? "Original restored" : `${entry.cuts.length} cuts + signal scramble`}</span>
                 <LogoMark entry={entry} revealed={phase === "feedback"} className="h-36 w-36 sm:h-48 sm:w-48 lg:h-56 lg:w-56" />
-                {phase === "feedback" && <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} className={`absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 ${currentCorrect ? "border-ink bg-lime text-ink" : "border-white bg-coral text-ink"}`}>{currentCorrect ? <Check size={23} strokeWidth={3} /> : <X size={23} strokeWidth={3} />}</motion.div>}
+                {phase === "feedback" && <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} className={`absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 ${currentCorrect ? "border-ink bg-lime text-ink" : "border-white bg-smoke text-ink"}`}>{currentCorrect ? <Check size={23} strokeWidth={3} /> : <X size={23} strokeWidth={3} />}</motion.div>}
               </motion.div>
             </AnimatePresence>
           </section>
@@ -228,7 +228,7 @@ export function GameScreen({ playerName, mode, sound, onToggleSound, onExit, onC
                 const style = phase === "feedback" && isAnswer
                   ? "border-lime bg-lime text-ink"
                   : phase === "feedback" && isSelected
-                    ? "border-coral bg-coral text-ink"
+                    ? "border-ink bg-smoke text-ink"
                     : eliminated
                       ? "border-white/10 text-paper/25"
                       : "border-white/20 bg-white/[0.035] hover:border-lime hover:bg-white/[0.09]";

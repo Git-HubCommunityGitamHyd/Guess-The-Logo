@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown, ArrowUpRight, Play, Zap } from "lucide-react";
 import { LOGO_MAP } from "@/data/logos";
-import { LogoMark } from "./logo-mark";
+import { LogoMark, MONO_LOGO_STYLE } from "./logo-mark";
 
 const heroLogoIds = ["nike", "spotify", "apple", "instagram", "mcdonalds"];
 const poses = [
@@ -30,7 +30,7 @@ function HeroCard({ id, index, progress, reduced }: { id: string; index: number;
       style={reduced ? { x: pose.x, y: pose.y, rotate: pose.rotate } : { x, y, rotate, scale }}
       className="absolute left-1/2 top-1/2 -ml-[76px] -mt-[88px] h-44 w-[152px] rounded-[1.8rem] border-2 border-ink p-4 shadow-[7px_7px_0_#171717] sm:-ml-[98px] sm:-mt-[110px] sm:h-56 sm:w-48"
     >
-      <div className="relative grid h-full place-items-center overflow-hidden rounded-[1.2rem]" style={{ backgroundColor: entry.color, color: entry.ink === "dark" ? "#171717" : "#fff" }}>
+      <div className="relative grid h-full place-items-center overflow-hidden rounded-[1.2rem]" style={MONO_LOGO_STYLE}>
         <span className="absolute left-3 top-3 font-mono text-[8px] font-bold uppercase tracking-widest opacity-60">Cut / 0{index + 1}</span>
         <LogoMark entry={entry} decorative className="h-[54%] w-[54%]" />
       </div>
@@ -51,7 +51,7 @@ export function Hero({ onPlay }: { onPlay: () => void }) {
     <section ref={ref} className="relative min-h-[100svh] overflow-hidden border-b-2 border-ink px-4 pb-8 pt-24 sm:px-6 lg:px-10">
       <div className="pointer-events-none absolute inset-0 opacity-40 dot-grid" />
       <motion.div style={reduced ? undefined : { rotate: orbRotate }} className="pointer-events-none absolute -right-20 top-20 h-[38rem] w-[38rem] rounded-full border-[5rem] border-lime/70 sm:border-[7rem]" />
-      <div className="pointer-events-none absolute left-[44%] top-16 h-24 w-24 rounded-full bg-coral/90 blur-3xl" />
+      <div className="pointer-events-none absolute left-[44%] top-16 h-24 w-24 rounded-full bg-smoke/90 blur-3xl" />
 
       <div className="relative mx-auto grid min-h-[calc(100svh-8rem)] max-w-[1440px] grid-rows-[1fr_auto] lg:grid-cols-[1.22fr_0.78fr] lg:grid-rows-[1fr_auto] lg:gap-8">
         <motion.div style={reduced ? undefined : { y: headlineY, scale: headlineScale, opacity }} className="relative z-10 flex origin-left flex-col justify-center py-8 lg:py-0">
@@ -67,11 +67,11 @@ export function Hero({ onPlay }: { onPlay: () => void }) {
             ))}
           </h1>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.6 }} className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center">
-            <button onClick={onPlay} className="group inline-flex w-fit items-center gap-4 rounded-full border-2 border-ink bg-ink py-2 pl-7 pr-2 text-paper shadow-[5px_5px_0_#d9ff43] transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#d9ff43] active:translate-y-0">
+            <button onClick={onPlay} className="group inline-flex w-fit items-center gap-4 rounded-full border-2 border-ink bg-ink py-2 pl-7 pr-2 text-paper shadow-[5px_5px_0_#a3a3a3] transition hover:-translate-y-1 hover:shadow-[8px_8px_0_#a3a3a3] active:translate-y-0">
               <span className="text-base font-black uppercase tracking-wide">Start a run</span>
               <span className="grid h-12 w-12 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:rotate-12"><Play size={20} fill="currentColor" /></span>
             </button>
-            <p className="max-w-[17rem] text-sm font-medium leading-relaxed text-ink/65">One familiar mark. Three missing pieces. Four possible answers. You’ve got this.</p>
+            <p className="max-w-[17rem] text-sm font-medium leading-relaxed text-ink/65">One familiar mark. Three cuts. Ten scrambled slices. Pure monochrome.</p>
           </motion.div>
         </motion.div>
 

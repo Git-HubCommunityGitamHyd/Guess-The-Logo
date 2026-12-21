@@ -56,7 +56,7 @@ export function StartModal({ open, initialName, initialMode, sound, onToggleSoun
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 60, opacity: 0, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="max-h-[94svh] w-full overflow-y-auto rounded-t-[2rem] border-2 border-ink bg-paper p-5 shadow-[10px_10px_0_#d9ff43] sm:max-w-2xl sm:rounded-[2rem] sm:p-7"
+            className="max-h-[94svh] w-full overflow-y-auto rounded-t-[2rem] border-2 border-ink bg-paper p-5 shadow-[10px_10px_0_#a3a3a3] sm:max-w-2xl sm:rounded-[2rem] sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <div><p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-coral">No sign-up. No email. Just play.</p><h2 id="start-title" className="mt-2 text-4xl font-black uppercase tracking-[-0.055em]">Pick your run.</h2></div>
@@ -64,7 +64,7 @@ export function StartModal({ open, initialName, initialMode, sound, onToggleSoun
             </div>
 
             <label className="mt-6 block text-xs font-black uppercase tracking-wider" htmlFor="player-name">What should we call you?</label>
-            <input id="player-name" autoFocus value={name} onChange={(event) => { setName(event.target.value); setError(""); }} onKeyDown={(event) => { if (event.key === "Enter") submit(); }} maxLength={18} placeholder="First name or team name" className="mt-2 w-full rounded-2xl border-2 border-ink bg-white px-4 py-3.5 text-lg font-bold outline-none placeholder:font-medium placeholder:text-ink/35 focus:shadow-[4px_4px_0_#d9ff43]" />
+            <input id="player-name" autoFocus value={name} onChange={(event) => { setName(event.target.value); setError(""); }} onKeyDown={(event) => { if (event.key === "Enter") submit(); }} maxLength={18} placeholder="First name or team name" className="mt-2 w-full rounded-2xl border-2 border-ink bg-white px-4 py-3.5 text-lg font-bold outline-none placeholder:font-medium placeholder:text-ink/35 focus:shadow-[4px_4px_0_#a3a3a3]" />
             {error && <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-2 text-xs font-bold text-coral" role="alert">{error}</motion.p>}
 
             <div className="mt-6 grid gap-2.5">
@@ -82,7 +82,7 @@ export function StartModal({ open, initialName, initialMode, sound, onToggleSoun
 
             <div className="mt-5 flex items-center gap-3">
               <button onClick={onToggleSound} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink hover:bg-white" aria-label={sound ? "Mute game sound" : "Enable game sound"}>{sound ? <Volume2 size={19} /> : <VolumeX size={19} />}</button>
-              <button onClick={submit} className="group flex flex-1 items-center justify-between rounded-full bg-ink py-2 pl-6 pr-2 text-paper transition hover:bg-coral hover:text-ink"><span className="text-sm font-black uppercase tracking-wide">Let’s play</span><span className="grid h-10 w-10 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:translate-x-1"><ArrowRight size={19} /></span></button>
+              <button onClick={submit} className="group flex flex-1 items-center justify-between rounded-full bg-ink py-2 pl-6 pr-2 text-paper transition hover:bg-smoke hover:text-ink"><span className="text-sm font-black uppercase tracking-wide">Let’s play</span><span className="grid h-10 w-10 place-items-center rounded-full bg-lime text-ink transition-transform group-hover:translate-x-1"><ArrowRight size={19} /></span></button>
             </div>
           </motion.section>
         </motion.div>
